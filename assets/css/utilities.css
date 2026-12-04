@@ -1427,6 +1427,10 @@
   container-name: setting
 }
 
+.\[hostname\:port\] {
+  hostname: port
+}
+
 .\[key\:string\] {
   key: string
 }

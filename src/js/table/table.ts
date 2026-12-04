@@ -7,6 +7,7 @@ import {getCellSelector, getIdFromTableRow} from "../helpers/table";
 import {EventConstants} from "../constants";
 import AcServices from "../modules/ac-services";
 import ServiceContainer from "../modules/service-container";
+import {dispatchContentAdded} from "./content-added";
 
 export type TableEventPayload = {
     table: Table
@@ -89,6 +90,8 @@ export default class Table {
 
         row.dataset.id = id.toString();
         this.setCellsForRow(row);
+
+        dispatchContentAdded(row);
     }
 
     private setCellsForRow(row: HTMLTableRowElement) {

@@ -5,6 +5,12 @@ export const initAcTooltips = () => {
     });
 }
 
+export const initTooltipsIn = (root: ParentNode) => {
+    root.querySelectorAll<HTMLElement>('[data-ac-tip]').forEach((element) => {
+        new Tooltip(element);
+    });
+}
+
 export class Tooltip {
 
     element: HTMLElement
