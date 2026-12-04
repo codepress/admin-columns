@@ -4,7 +4,7 @@ Tags: columns, admin columns, custom fields, list table, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1.3
 Requires PHP: 7.4
-Stable tag: 7.1.9
+Stable tag: 7.1.10
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -197,6 +197,12 @@ Developers can extend Admin Columns using many actions and filters. You can find
 Head to Settings > Admin Columns and start customizing your columns. Check out the [getting started guide](https://docs.admincolumns.com/category/16-getting-started/) for a walkthrough.
 
 == Changelog ==
+
+= 7.1.10 =
+Release Date: December 4th, 2026
+
+* [Improved] A newly added column now appears where it was placed, not at the end, for users who reordered their columns.
+* [Improved] Compatibility with Admin Columns Pro 7.1.10.
 
 = 7.1.9 =
 Release Date: November 17th, 2026
