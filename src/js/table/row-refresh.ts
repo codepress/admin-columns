@@ -9,6 +9,7 @@ import {diffClasses, extractRowActions, normaliseCellHtml, removeRowActions} fro
 
 export type RowRefreshOptions = {
     skip?: (cell: Cell) => boolean
+    apply?: (cell: Cell, html: string) => void
 }
 
 export type RowRefreshResult = {
@@ -126,7 +127,8 @@ export default class RowRefresh {
             }
 
             if (normaliseCellHtml(newTd.innerHTML) !== normaliseCellHtml(cell.getCurrentValue())) {
-                cell.setValue(removeRowActions(newTd.innerHTML));
+                const value = removeRowActions(newTd.innerHTML);
+                options.apply ? options.apply(cell, value) : cell.setValue(value);
                 result.columns.push(cell.getName());
             }
 
