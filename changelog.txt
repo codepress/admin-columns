@@ -5,6 +5,12 @@ Release Date: TBD
 
 * [Improved] Renamed "Add-ons" to "Integrations" to better describe the connections with your other plugins.
 
+= 7.1.10 =
+Release Date: December 4th, 2026
+
+* [Improved] A newly added column now appears where it was placed, not at the end, for users who reordered their columns.
+* [Improved] Compatibility with Admin Columns Pro 7.1.10.
+
 = 7.1.9 =
 Release Date: November 17th, 2026
 
