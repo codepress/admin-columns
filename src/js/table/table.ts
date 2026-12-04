@@ -8,6 +8,7 @@ import {EventConstants} from "../constants";
 import AcServices from "../modules/ac-services";
 import ServiceContainer from "../modules/service-container";
 import {dispatchContentAdded} from "./content-added";
+import RowRefresh from "./row-refresh";
 
 export type TableEventPayload = {
     table: Table
@@ -22,6 +23,7 @@ export default class Table {
     Actions: Actions | null
     Selection: RowSelection
     Services: ServiceContainer
+    RowRefresh: RowRefresh
 
     constructor(el: HTMLTableElement, services: AcServices) {
         this.el = el;
@@ -30,6 +32,7 @@ export default class Table {
         this.Columns = new Columns(el);
         this.Cells = new Cells();
         this.Selection = new RowSelection(this);
+        this.RowRefresh = new RowRefresh(this.Cells, services);
 
         let actionsElement = document.getElementById('ac-table-actions');
         this.Actions = actionsElement ? new Actions(actionsElement) : null;
@@ -90,6 +93,7 @@ export default class Table {
 
         row.dataset.id = id.toString();
         this.setCellsForRow(row);
+        this.RowRefresh.rememberRow(row);
 
         dispatchContentAdded(row);
     }

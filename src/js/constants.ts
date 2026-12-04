@@ -1,5 +1,6 @@
 export const EventConstants = {
     TABLE: {
-        READY: 'Table.Ready'
+        READY: 'Table.Ready',
+        ROW_REFRESHED: 'Table.Row.Refreshed'
     }
 }
