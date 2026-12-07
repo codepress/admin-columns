@@ -5,11 +5,28 @@ const parse = (html: string): HTMLTemplateElement => {
     return template;
 }
 
+const HYDRATION_MARKERS = ['data-ac-tooltip-init', 'data-ac-json-init', 'data-show-more-init'];
+
+// Undo what hydrateContent() does to markup, so hydrated and freshly rendered content compare equal.
+const removeHydration = (root: ParentNode): void => {
+    HYDRATION_MARKERS.forEach(marker => {
+        root.querySelectorAll(`[${marker}]`).forEach(el => el.removeAttribute(marker));
+    });
+
+    root.querySelectorAll('[data-ac-tip], .row-actions a').forEach(el => el.removeAttribute('title'));
+    root.querySelectorAll('[data-component="ac-json"]').forEach(el => el.replaceChildren());
+}
+
+const serialise = (template: HTMLTemplateElement): string => {
+    return template.innerHTML.replace(/>\s+</g, '><').trim();
+}
+
 export const normaliseCellHtml = (html: string): string => {
     const template = parse(html);
     template.content.querySelectorAll('.row-actions').forEach(el => el.remove());
+    removeHydration(template.content);
 
-    return template.innerHTML.replace(/>\s+</g, '><').trim();
+    return serialise(template);
 }
 
 export const removeRowActions = (html: string): string => {
@@ -20,7 +37,16 @@ export const removeRowActions = (html: string): string => {
 }
 
 export const extractRowActions = (td: Element): string => {
-    return td.querySelector('.row-actions')?.outerHTML ?? '';
+    const actions = td.querySelector('.row-actions');
+
+    if (!actions) {
+        return '';
+    }
+
+    const template = parse(actions.outerHTML);
+    removeHydration(template.content);
+
+    return serialise(template);
 }
 
 export const diffClasses = (previousServer: string[], nextServer: string[]): { add: string[], remove: string[] } => {
