@@ -34,9 +34,23 @@ class Taxonomy implements ListTable
         }
 
         ob_start();
-        $this->table->single_row($term);
+        $this->table->single_row($term, $this->get_level($term));
 
         return (string)ob_get_clean();
+    }
+
+    // Same rule as WP_Terms_List_Table::display_rows_or_placeholder(): indent only an unsorted, unsearched hierarchy
+    private function get_level(WP_Term $term): int
+    {
+        if (
+            ! is_taxonomy_hierarchical($this->taxonomy)
+            || ! empty($_REQUEST['orderby'])
+            || ! empty($_REQUEST['s'])
+        ) {
+            return 0;
+        }
+
+        return count(get_ancestors($term->term_id, $this->taxonomy, 'taxonomy'));
     }
 
 }
