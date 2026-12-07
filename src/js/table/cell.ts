@@ -1,6 +1,7 @@
 import Nanobus from "nanobus";
 import {ColumnTableSettings} from "./columns";
 import ServiceContainer from "../modules/service-container";
+import {dispatchContentAdded} from "./content-added";
 
 export default class Cell {
 
@@ -75,6 +76,7 @@ export default class Cell {
 
         this.events.emit('setValue', this);
         this.el.dispatchEvent(new CustomEvent('AC_Cell_SetValue', {bubbles: true, detail: this}));
+        dispatchContentAdded(this.el);
 
         return this;
     }

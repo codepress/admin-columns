@@ -5,15 +5,14 @@ import ScreenOptionsColumns from "./table/screen-options-columns";
 import {auto_init_show_more} from "./plugin/show-more";
 import {EventConstants} from "./constants";
 import {getIdFromTableRow, resolveTableBySelector} from "./helpers/table";
-import {sanitizeUrl} from "./helpers/url";
 import {initAcServices} from "./helpers/admin-columns";
 import {initPointers} from "./modules/ac-pointer";
 import ValueModals from "./modules/value-modals";
-import {initAcTooltips, Tooltip} from "./plugin/tooltip";
-import {ValueModalItemCollection} from "./types/admin-columns";
+import {initAcTooltips, initTooltipsIn, Tooltip} from "./plugin/tooltip";
 import JsonViewer from "./modules/json-viewer";
 import {getTableConfig, getTableTranslation} from "./table/utils/global";
 import {ActionButton} from "./table/actions";
+import {CONTENT_ADDED_EVENT} from "./table/content-added";
 
 let AC_SERVICES = initAcServices();
 const tableConfig = getTableConfig();
@@ -21,6 +20,22 @@ const i18n = getTableTranslation();
 
 AC_SERVICES.registerService('tooltips', initAcTooltips);
 AC_SERVICES.registerService('initPointers', initPointers);
+
+// Everything our own JS attaches to cell content, limited to the part of the table that is new
+const hydrateContent = (root: ParentNode): void => {
+    auto_init_show_more(root);
+    initTooltipsIn(root);
+
+    root.querySelectorAll<HTMLElement>('.cpac_use_icons').forEach((el) => {
+        el.parentElement?.querySelectorAll<HTMLElement>('.row-actions a').forEach((link) => {
+            new Tooltip(link, link.innerText);
+        });
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-component="ac-json"]').forEach(el => {
+        new JsonViewer(el);
+    });
+}
 
 type TableRowCallback = (row: HTMLTableRowElement) => void;
 
@@ -69,23 +84,22 @@ document.addEventListener('DOMContentLoaded', () => {
         observeTableRows(
             table,
             () => true, // apply to all <tr>
-            () => {
+            (row) => {
                 AC_SERVICES.getService<Table>('Table')!.addCellClasses();
-                auto_init_show_more();
+                hydrateContent(row);
             }
         );
     }
 });
 
 AC_SERVICES.addListener(EventConstants.TABLE.READY, (event: TableEventPayload) => {
-    auto_init_show_more();
+    hydrateContent(event.table.getElement());
 
-    // Tooltip setup
-    document.querySelectorAll<HTMLElement>('.cpac_use_icons').forEach((el) => {
-        el?.parentElement?.querySelectorAll<HTMLElement>('.row-actions a').forEach((el) => {
-            new Tooltip(el, el.innerText);
-        });
+    event.table.getElement().addEventListener(CONTENT_ADDED_EVENT, (e) => {
+        hydrateContent(e.target as HTMLElement);
     });
+
+    new ValueModals(event.table);
 
     if( tableConfig.show_edit_columns ){
         const editColumnsButtons = ActionButton
@@ -108,44 +122,6 @@ AC_SERVICES.addListener(EventConstants.TABLE.READY, (event: TableEventPayload) =
             );
         }
     );
-
-    event.table.getElement().addEventListener('AC_Cell_SetValue', () => {
-        auto_init_show_more();
-    });
-
-    // Modal creation
-    let items: { [key: string]: ValueModalItemCollection } = {};
-
-    event.table.getElement().querySelectorAll<HTMLElement>('td [data-modal-value], th [data-modal-value]').forEach(link => {
-        let cell = event.table.Cells.getByElement(link.closest('td, th') ?? document.createElement('td'));
-
-        if (cell) {
-            if (!items.hasOwnProperty(cell.getName())) {
-                items[cell.getName()] = [];
-            }
-
-            let params = link.dataset.modalParams ?? null;
-
-            items[cell.getName()].push({
-                element: link,
-                editLink: sanitizeUrl(link.dataset.modalEditLink ?? ''),
-                downloadLink: sanitizeUrl(link.dataset.modalDownloadLink ?? ''),
-                viewLink: sanitizeUrl(link.dataset.modalViewLink ?? ''),
-                title: link.dataset.modalTitle ?? null,
-                view: link.dataset.view ?? '',
-                columnName: cell.getName(),
-                objectId: cell.getObjectID(),
-                params: params ? JSON.parse(params) : {}
-            });
-        }
-    });
-
-    Object.keys(items).forEach(i => new ValueModals(items[i]))
-
-    // JSON viewer setup
-    document.querySelectorAll<HTMLElement>('[data-component="ac-json"]').forEach(el => {
-        new JsonViewer(el);
-    })
 
     event.table.Actions?.refresh();
 });

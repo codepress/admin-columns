@@ -49,16 +49,17 @@ class Media implements ListTable
             return '';
         }
 
-        // Title for some columns can only be retrieved when post is set globally
-        if (! isset($GLOBALS['post'])) {
-            $GLOBALS['post'] = $post;
-        }
+        // The title column reads the global post, so set it for every row
+        $global_post = get_post();
+        $GLOBALS['post'] = $post;
 
         $authordata = get_userdata((int)$post->post_author) ?: null;
 
         ob_start();
 
         $this->table->single_row($post);
+
+        $GLOBALS['post'] = $global_post;
 
         return (string)ob_get_clean();
     }

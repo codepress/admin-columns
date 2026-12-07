@@ -13,6 +13,12 @@ export default class JsonViewer {
     }
 
     private initEventHandlers() {
+        if (this.element.dataset.acJsonInit === '1') {
+            return;
+        }
+
+        this.element.dataset.acJsonInit = '1';
+
         let element = document.createElement('div');
         this.element.innerText = '';
         this.element.append(element);

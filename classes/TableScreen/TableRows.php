@@ -53,6 +53,12 @@ abstract class TableRows implements Registerable, RequestHandler
             $response->error();
         }
 
+        // Rows put the current URL in their links (e.g. the user edit referer), which must be the table URL
+        $_SERVER['REQUEST_URI'] = remove_query_arg(
+            ['ac_action', 'ac_ids', (new Nonce\TableRows())->get_name()],
+            $_SERVER['REQUEST_URI']
+        );
+
         $response->set_parameter('table_rows', $this->get_rows($ids));
 
         $response->success();

@@ -1,5 +1,5 @@
-export const auto_init_show_more = () => {
-    document.querySelectorAll<HTMLElement>('.ac-show-more').forEach((el) => {
+export const auto_init_show_more = (root: ParentNode = document) => {
+    root.querySelectorAll<HTMLElement>('.ac-show-more').forEach((el) => {
        new ShowMore(el);
     });
 }

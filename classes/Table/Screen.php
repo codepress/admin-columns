@@ -161,6 +161,8 @@ final class Screen implements Registerable
             ['jquery', Asset\Script\GlobalTranslationFactory::HANDLE],
         );
 
+        $table_rows = (new AC\TableScreen\TableRowsFactory\Aggregate())->create($this->table_screen);
+
         $args = [
             'layout'            => '',
             'column_types'      => '',
@@ -169,6 +171,7 @@ final class Screen implements Registerable
             'list_screen'       => (string)$this->table_screen->get_id(),
             'ajax_nonce'        => wp_create_nonce('ac-ajax'),
             'table_rows_nonce'  => (new AC\Nonce\TableRows())->to_script_data(),
+            'table_rows'        => null !== $table_rows,
             'table_id'          => $this->table_screen->get_attr_id(),
             'screen'            => $this->table_screen->get_screen_id(),
             'list_screen_link'  => $this->get_list_screen_clear_link(),

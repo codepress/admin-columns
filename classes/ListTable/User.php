@@ -29,7 +29,9 @@ class User implements ListTable
             return '';
         }
 
-        return (string)$this->table->single_row($user);
+        $post_counts = count_many_users_posts([$user->ID]);
+
+        return (string)$this->table->single_row($user, '', '', (int)($post_counts[$user->ID] ?? 0));
     }
 
 }
