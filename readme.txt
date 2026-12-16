@@ -198,6 +198,17 @@ Head to Settings > Admin Columns and start customizing your columns. Check out t
 
 == Changelog ==
 
+= 7.2 =
+Release Date: TBD
+
+* [Added] A live preview in the column settings shows how a column looks with content from your site.
+* [Added] Column types show a short description in the column settings.
+* [Added] True/False columns have an Icon setting: checkmark and cross, circles, dots, or only a checkmark.
+* [Improved] Renamed "Add-ons" to "Integrations" to better describe the connections with your other plugins.
+* [Improved] Right-to-left languages display correctly on the Admin Columns pages.
+* [Improved] Compatibility with Admin Columns Pro 7.2.
+* [Fixed] Switching a media field between Filename and Preview did not update its other settings.
+
 = 7.1.10 =
 Release Date: December 4th, 2026
 
