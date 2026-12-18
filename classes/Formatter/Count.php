@@ -19,7 +19,7 @@ class Count implements CollectionFormatter
             throw new ValueNotFoundException('Collection can not be empty. id: ' . $collection->get_id());
         }
 
-        return new Value($count);
+        return new Value($collection->get_id(), $count);
     }
 
 }
