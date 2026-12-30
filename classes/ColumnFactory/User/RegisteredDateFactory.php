@@ -39,6 +39,8 @@ class RegisteredDateFactory extends BaseColumnFactory
     {
         $formatters = new FormatterCollection([
             new AC\Formatter\User\Property('user_registered'),
+            // Stored in UTC, while the date formatters expect site time
+            new AC\Formatter\Date\GmtToSiteTime(),
             new AC\Formatter\Date\Timestamp(),
         ]);
 

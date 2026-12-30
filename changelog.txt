@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 7.1.11 =
+Release Date: TBD
+
+* [Fixed] User Registered column now uses the site's timezone again.
+
 = 7.1.10 =
 Release Date: December 4th, 2026
 
